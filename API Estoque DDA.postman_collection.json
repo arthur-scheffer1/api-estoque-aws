@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "API Estoque DDA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Listar pastilhas",
+      "request": {
+        "method": "GET",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas",
+        "header": []
+      }
+    },
+    {
+      "name": "2 - Cadastrar pastilha",
+      "request": {
+        "method": "POST",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo\": \"DCMT070204\", \"descricao\": \"Pastilha de acabamento\", \"fabricante\": \"Iscar\", \"quantidade\": 15}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3 - Buscar por id",
+      "request": {
+        "method": "GET",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas/1",
+        "header": []
+      }
+    },
+    {
+      "name": "4 - Erro 409 (codigo repetido)",
+      "request": {
+        "method": "POST",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo\": \"CNMG120408\", \"descricao\": \"Pastilha repetida\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5 - Erro 400 (sem descricao)",
+      "request": {
+        "method": "POST",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo\": \"X1\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6 - Erro 404 (id inexistente)",
+      "request": {
+        "method": "GET",
+        "url": "https://tth99p9797.execute-api.us-east-1.amazonaws.com/pastilhas/9999",
+        "header": []
+      }
+    }
+  ]
+}

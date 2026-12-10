@@ -1,0 +1,10 @@
+{
+  "name": "api-estoque",
+  "version": "1.0.0",
+  "description": "API REST do estoque de pastilhas (DDA) - AWS Lambda + RDS MySQL",
+  "main": "index.mjs",
+  "type": "module",
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}
